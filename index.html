@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dashboard visualisasi data penjualan ritel dan e-commerce berbasis dataset Superstore menggunakan HTML, CSS, JavaScript, dan Chart.js." />
+  <title>Dashboard Analisis Penjualan Ritel &amp; E-Commerce | Superstore Dataset</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Chart.js v4 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <!-- Dataset Fallback (agar tetap berjalan baik di server maupun saat dibuka lokal) -->
+  <script src="js/data.js" defer></script>
+  <!-- Logika Dashboard & Visualisasi -->
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <!-- Header Navigasi -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18" />
+            <rect x="7" y="10" width="3" height="7" rx="1" />
+            <rect x="12" y="6" width="3" height="11" rx="1" />
+            <rect x="17" y="13" width="3" height="4" rx="1" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Dashboard Analisis Penjualan Ritel &amp; E-Commerce</h1>
+          <p class="subtitle">
+            <span class="dataset-pill">Kaggle Superstore Dataset (2022–2024)</span>
+            <span class="subtitle-sep" aria-hidden="true">&bull;</span>
+            <span>Visualisasi Interaktif dengan Chart.js</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="exportCsvBtn" class="btn btn-secondary" type="button" title="Unduh data terfilter dalam format CSV">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Unduh CSV</span>
+        </button>
+
+        <button id="themeToggleBtn" class="btn btn-icon" type="button" aria-label="Ganti tema terang atau gelap" title="Ganti tema terang/gelap">
+          <svg id="iconSun" class="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg id="iconMoon" class="theme-icon hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <span id="themeLabel" class="theme-label">Mode Gelap</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="container main-content">
+    <!-- Panel Filter Interaktif -->
+    <section class="filter-bar card" aria-label="Filter Dataset">
+      <div class="filter-group-wrap">
+        <div class="filter-item">
+          <label for="yearFilter">Tahun</label>
+          <select id="yearFilter" class="select-input">
+            <option value="all">Semua Tahun (2022–2024)</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="regionFilter">Wilayah (Region)</label>
+          <select id="regionFilter" class="select-input">
+            <option value="all">Semua Wilayah</option>
+            <option value="West">West</option>
+            <option value="East">East</option>
+            <option value="Central">Central</option>
+            <option value="South">South</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="segmentFilter">Segmen Pelanggan</label>
+          <select id="segmentFilter" class="select-input">
+            <option value="all">Semua Segmen</option>
+            <option value="Consumer">Consumer</option>
+            <option value="Corporate">Corporate</option>
+            <option value="Home Office">Home Office</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-meta">
+        <span id="recordCountBadge" class="record-badge">Memuat data...</span>
+        <button id="resetFilterBtn" class="btn btn-ghost" type="button">Reset Filter</button>
+      </div>
+    </section>
+
+    <!-- Kartu Ringkasan KPI -->
+    <section class="kpi-grid" aria-label="Indikator Kinerja Utama">
+      <article class="card kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-title">Total Penjualan</span>
+          <span class="kpi-icon kpi-icon-indigo" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23" />
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+          </span>
+        </div>
+        <div id="kpiSales" class="kpi-value mono">$0</div>
+        <div id="kpiSalesMeta" class="kpi-sub">Total pendapatan kotor</div>
+      </article>
+
+      <article class="card kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-title">Total Keuntungan (Profit)</span>
+          <span class="kpi-icon kpi-icon-teal" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+              <polyline points="17 6 23 6 23 12" />
+            </svg>
+          </span>
+        </div>
+        <div id="kpiProfit" class="kpi-value mono">$0</div>
+        <div id="kpiMarginMeta" class="kpi-sub">Margin keuntungan: 0%</div>
+      </article>
+
+      <article class="card kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-title">Total Pesanan &amp; Unit</span>
+          <span class="kpi-icon kpi-icon-amber" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+          </span>
+        </div>
+        <div id="kpiOrders" class="kpi-value mono">0</div>
+        <div id="kpiQuantityMeta" class="kpi-sub">0 unit produk terjual</div>
+      </article>
+
+      <article class="card kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-title">Rata-Rata Nilai Pesanan</span>
+          <span class="kpi-icon kpi-icon-sky" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 6v6l4 2" />
+            </svg>
+          </span>
+        </div>
+        <div id="kpiAov" class="kpi-value mono">$0</div>
+        <div id="kpiTopCategoryMeta" class="kpi-sub">Kategori tertinggi: -</div>
+      </article>
+    </section>
+
+    <!-- Visualisasi 1: Line Chart (Full Width) -->
+    <section class="charts-section" aria-label="Visualisasi Data Chart.js">
+      <article class="card chart-card chart-card-wide">
+        <div class="chart-header">
+          <div class="chart-title-group">
+            <span class="chart-type-badge badge-line">Line Chart</span>
+            <h2>Tren Penjualan &amp; Keuntungan Bulanan</h2>
+            <p id="lineChartSubtitle" class="chart-desc">
+              Menampilkan pola perubahan penjualan dan keuntungan dari Januari hingga Desember.
+            </p>
+          </div>
+          <div class="segmented-control" role="group" aria-label="Mode tampilan Line Chart">
+            <button class="seg-btn active" type="button" data-line-mode="sales_profit">Penjualan vs Profit</button>
+            <button class="seg-btn" type="button" data-line-mode="yoy">Tren Antar Tahun</button>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap chart-canvas-line">
+          <canvas id="lineChart" aria-label="Line Chart Tren Penjualan Bulanan" role="img"></canvas>
+        </div>
+      </article>
+
+      <!-- Visualisasi 2 & 3: Bar Chart dan Pie Chart -->
+      <div class="charts-grid-two">
+        <!-- Bar Chart -->
+        <article class="card chart-card">
+          <div class="chart-header">
+            <div class="chart-title-group">
+              <span class="chart-type-badge badge-bar">Bar Chart</span>
+              <h2 id="barChartTitle">Perbandingan Penjualan &amp; Profit per Kategori</h2>
+              <p id="barChartSubtitle" class="chart-desc">
+                Membandingkan performa penjualan dan keuntungan antar kategori produk utama.
+              </p>
+            </div>
+            <div class="segmented-control" role="group" aria-label="Level agregasi Bar Chart">
+              <button class="seg-btn active" type="button" data-bar-mode="category">Kategori</button>
+              <button class="seg-btn" type="button" data-bar-mode="sub_category">Sub-Kategori</button>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap chart-canvas-bar">
+            <canvas id="barChart" aria-label="Bar Chart Perbandingan Kategori Produk" role="img"></canvas>
+          </div>
+        </article>
+
+        <!-- Pie Chart -->
+        <article class="card chart-card">
+          <div class="chart-header">
+            <div class="chart-title-group">
+              <span class="chart-type-badge badge-pie">Pie Chart</span>
+              <h2 id="pieChartTitle">Proporsi Penjualan per Segmen Pelanggan</h2>
+              <p id="pieChartSubtitle" class="chart-desc">
+                Menunjukkan komposisi persentase kontribusi masing-masing segmen terhadap total penjualan.
+              </p>
+            </div>
+            <div class="segmented-control" role="group" aria-label="Dimensi Pie Chart">
+              <button class="seg-btn active" type="button" data-pie-mode="segment">Segmen</button>
+              <button class="seg-btn" type="button" data-pie-mode="region">Wilayah</button>
+            </div>
+          </div>
+          <div class="pie-layout">
+            <div class="chart-canvas-wrap chart-canvas-pie">
+              <canvas id="pieChart" aria-label="Pie Chart Proporsi Penjualan" role="img"></canvas>
+            </div>
+            <ul id="pieBreakdownList" class="pie-breakdown" aria-label="Rincian Persentase Pie Chart"></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Insight Otomatis -->
+    <section class="insights-grid" aria-label="Insight Utama Dataset">
+      <article class="card insight-card">
+        <span class="insight-label">Kategori Terkuat</span>
+        <p id="insightTopCategory" class="insight-text">Menganalisis performa kategori...</p>
+      </article>
+      <article class="card insight-card">
+        <span class="insight-label">Bulan Puncak Penjualan</span>
+        <p id="insightPeakMonth" class="insight-text">Menganalisis tren bulanan...</p>
+      </article>
+      <article class="card insight-card">
+        <span class="insight-label">Kontributor Terbesar</span>
+        <p id="insightTopSegment" class="insight-text">Menganalisis proporsi segmen...</p>
+      </article>
+    </section>
+
+    <!-- Tabel Ringkasan Sub-Kategori -->
+    <section class="card table-card" aria-label="Ringkasan Performa Sub-Kategori">
+      <div class="table-header">
+        <div>
+          <h2>Ringkasan Performa per Sub-Kategori Produk</h2>
+          <p class="chart-desc">Detail agregasi penjualan, keuntungan, jumlah unit, dan margin profit berdasarkan filter aktif.</p>
+        </div>
+        <div class="table-search-wrap">
+          <input id="tableSearchInput" class="search-input" type="search" placeholder="Cari sub-kategori atau kategori..." aria-label="Cari sub-kategori atau kategori" />
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Sub-Kategori</th>
+              <th>Kategori</th>
+              <th class="num">Pesanan</th>
+              <th class="num">Unit Terjual</th>
+              <th class="num">Total Penjualan</th>
+              <th class="num">Total Profit</th>
+              <th class="num">Margin</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>Dashboard Visualisasi Data Penjualan Superstore</strong> &mdash; Dibangun menggunakan HTML, CSS, JavaScript, dan
+        <a href="https://www.chartjs.org/" target="_blank" rel="noopener noreferrer">Chart.js</a>.
+      </p>
+      <p class="footer-links">
+        Sumber dataset:
+        <a href="https://www.kaggle.com/datasets/vivek468/superstore-dataset-final" target="_blank" rel="noopener noreferrer">Kaggle Superstore Dataset</a>
+        &middot;
+        <a href="data/superstore_sales.csv" download>File CSV Lokal</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
