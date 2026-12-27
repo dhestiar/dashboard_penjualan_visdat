@@ -6,10 +6,8 @@ Aplikasi dashboard visualisasi data berbasis web yang dibangun menggunakan **HTM
 
 ## Link Deployment & Repository
 
-> **Catatan:** Ganti tautan di bawah ini dengan URL GitHub repository dan URL Vercel Anda setelah proses deployment selesai.
-
-- **Link Aplikasi (Vercel):** `https://<nama-proyek-anda>.vercel.app`
-- **Link Repository (GitHub):** `https://github.com/<username-github-anda>/dashboard-penjualan-superstore`
+- **Link Aplikasi (Vercel):** [https://dashboardpenjualanvisdat.vercel.app/](https://dashboardpenjualanvisdat.vercel.app/)
+- **Link Repository (GitHub):** [https://github.com/dhestiar/dashboard_penjualan_visdat](https://github.com/dhestiar/dashboard_penjualan_visdat)
 
 ---
 
@@ -142,10 +140,10 @@ dashboard-penjualan-superstore/
 ## Panduan Deployment ke GitHub & Vercel
 
 ### 1. Upload ke GitHub
-1. Buat repository baru di [GitHub](https://github.com/new) (misalnya: `dashboard-penjualan-superstore`), biarkan kosong (tanpa README/gitignore karena sudah tersedia).
+1. Buat repository baru di [GitHub](https://github.com/new) (`dashboard_penjualan_visdat`), biarkan kosong (tanpa README/gitignore karena sudah tersedia).
 2. Jalankan perintah berikut di terminal dari dalam folder proyek:
    ```bash
-   git remote add origin https://github.com/<username-github-anda>/dashboard-penjualan-superstore.git
+   git remote add origin https://github.com/dhestiar/dashboard_penjualan_visdat.git
    git branch -M main
    git push -u origin main
    ```
@@ -153,7 +151,6 @@ dashboard-penjualan-superstore/
 ### 2. Deploy ke Vercel
 1. Login ke [Vercel](https://vercel.com) menggunakan akun GitHub Anda.
 2. Klik **Add New...** → **Project**.
-3. Pilih repository `dashboard-penjualan-superstore` lalu klik **Import**.
-4. Biarkan pengaturan default (**Framework Preset: Other**, Root Directory: `./`, tanpa build command karena proyek berupa web statis HTML/CSS/JS).
-5. Klik **Deploy** dan tunggu ~20–30 detik hingga URL publik (`https://...vercel.app`) aktif.
-6. Perbarui bagian **Link Deployment & Repository** di `README.md` dengan URL publik Anda, lalu `git commit` dan `git push` kembali.
+3. Pilih repository `dashboard_penjualan_visdat` lalu klik **Import**.
+4. Biarkan pengaturan default (**Application Preset: Other**, Root Directory: `./`, tanpa build command karena proyek berupa web statis HTML/CSS/JS).
+5. Klik **Deploy** hingga URL publik ([https://dashboardpenjualanvisdat.vercel.app/](https://dashboardpenjualanvisdat.vercel.app/)) aktif.
